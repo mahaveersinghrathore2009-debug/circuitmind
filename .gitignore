@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+
+# Builds & artifacts (vite dist, PyInstaller exe + build dir)
+dist/
+build/
+*.log
+
+# Local runtime data — SQLite DB + backups, created on first run
+backend/data/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
