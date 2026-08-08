@@ -1,10 +1,12 @@
-"""Entry point for PyInstaller-packaged CircuitMind AI (.exe).
+"""Entry point for CircuitMind AI when serving the built UI.
 
-When the exe starts, it auto-opens the user's browser. The frontend is
-served from the bundled web/ directory (the built Vite SPA).
+Used by the PyInstaller .exe and by start.bat (source installs). When the
+app starts it auto-opens the user's browser. The frontend is served from
+frontend/dist (or the bundled web/ directory when frozen).
 """
 from __future__ import annotations
 
+import os
 import sys
 import threading
 import time
@@ -22,7 +24,8 @@ def _open_browser() -> None:
 
 
 if __name__ == "__main__":
-    if getattr(sys, "frozen", False):
+    # Open the browser for the exe and for source installs (start.bat)
+    if getattr(sys, "frozen", False) or os.environ.get("CIRCUITMIND_SERVE_WEB") == "1":
         threading.Thread(target=_open_browser, daemon=True).start()
     uvicorn.run(
         "app.main:app",

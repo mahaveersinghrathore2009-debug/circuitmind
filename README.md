@@ -55,6 +55,12 @@ corrupt a project.
 
 ## 🚀 Run it
 
+### ⚡ One click — no exe needed (Windows)
+
+Download the source (**Code → Download ZIP**) or clone the repo, then
+double-click **`start.bat`**. It installs dependencies, builds the UI and
+launches the app — your browser opens `http://127.0.0.1:8123` automatically.
+
 ### Backend (Python 3.11+)
 
 ```bash
